@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdullah Mehmood | BS Computer Science, Air University Islamabad</title>
+  <meta name="description" content="Portfolio of Abdullah Mehmood, 1st-semester BS Computer Science student at Air University, Islamabad. Websites, prompt engineering and C++.">
+  <meta name="theme-color" content="#F7F8FA">
+
+  <style>
+    /* ==========================================================
+       1. DESIGN TOKENS
+       One accent colour (blue) on a white / charcoal base.
+       Change a value here and the whole site follows.
+       ========================================================== */
+    :root {
+      --bg: #F7F8FA;            /* page background */
+      --surface: #FFFFFF;       /* cards */
+      --surface-2: #F0F2F6;     /* tabs, chips, quiet fills */
+      --ink: #0F172A;           /* main text (deep navy-charcoal) */
+      --muted: #475569;         /* secondary text */
+      --border: #E3E7EE;        /* hairlines */
+      --accent: #1D4ED8;        /* the only accent colour */
+      --accent-strong: #1E3FAE;
+      --on-accent: #FFFFFF;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --max: 1040px;
+      --gap: 1.25rem;           /* one gap size for every grid */
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, "SF Mono", Consolas, monospace;
+      --nav-h: 64px;
+    }
+    :root[data-theme="dark"] {
+      --bg: #0B1220;
+      --surface: #121A2B;
+      --surface-2: #1A2438;
+      --ink: #E8EEF8;
+      --muted: #A3B2C8;
+      --border: #263249;
+      --accent: #7BA4FF;
+      --accent-strong: #A5C0FF;
+      --on-accent: #0B1220;
+    }
+
+    /* ==========================================================
+       2. BASE
+       ========================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+    body {
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.65;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-text-size-adjust: 100%;
+    }
+    [hidden] { display: none !important; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-strong); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .container { width: min(100% - 2.5rem, var(--max)); margin-inline: auto; }
+
+    /* Every section uses the same rhythm on every screen size */
+    section { padding: 4.5rem 0; border-top: 1px solid var(--border); }
+    .hero { border-top: 0; }
+    .section-head { margin-bottom: 2rem; max-width: 56ch; }
+    h2 {
+      font-family: var(--serif);
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      margin-bottom: .5rem;
+    }
+    h3 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.3; }
+    .section-head p { color: var(--muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: .7rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 600; font-size: .95rem;
+      text-decoration: none;
+      transition: background .15s, border-color .15s;
+    }
+    .btn:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+    .btn.ghost { background: transparent; color: var(--ink); border-color: var(--border); }
+    .btn.ghost:hover { background: var(--surface-2); border-color: var(--muted); color: var(--ink); }
+    .btn.small { padding: .5rem 1rem; font-size: .88rem; }
+
+    /* Shared card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    /* ==========================================================
+       3. NAVIGATION + SCROLL PROGRESS
+       ========================================================== */
+    .nav {
+      position: sticky; top: 0; z-index: 50; height: var(--nav-h);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; color: var(--ink); font-weight: 700; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--ink); color: var(--bg);
+      display: grid; place-items: center;
+      font-family: var(--serif); font-size: .9rem; letter-spacing: .02em;
+    }
+    .nav-links { display: flex; gap: .25rem; list-style: none; }
+    .nav-links a {
+      display: block; padding: .45rem .8rem; border-radius: 8px;
+      color: var(--muted); text-decoration: none; font-weight: 500; font-size: .95rem;
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+    .nav-links a.active { color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+    .nav-tools { display: flex; gap: .5rem; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: grid; place-items: center; font-size: 1.05rem; line-height: 1;
+    }
+    .icon-btn:hover { background: var(--surface-2); }
+    .menu-btn { display: none; }
+    .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--accent); }
+
+    @media (max-width: 760px) {
+      .menu-btn { display: grid; }
+      .nav-links {
+        position: absolute; top: var(--nav-h); left: 0; right: 0;
+        flex-direction: column;
+        background: var(--bg); border-bottom: 1px solid var(--border);
+        padding: .5rem 1.25rem 1rem; display: none;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: .8rem .5rem; }
+      .nav-links a.active { box-shadow: none; color: var(--accent); }
+    }
+
+    /* ==========================================================
+       4. HERO  (text left, profile card right; stacks on mobile)
+       ========================================================== */
+    .hero { padding: 4.5rem 0; }
+    .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
+    @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.2fr .8fr; gap: 3.5rem; } }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5.5vw, 3.5rem);
+      line-height: 1.08;
+      letter-spacing: -.02em;
+      margin-bottom: .9rem;
+    }
+    .hero .role { font-size: 1.1rem; color: var(--muted); margin-bottom: 1rem; max-width: 46ch; }
+    .hero .summary { max-width: 52ch; margin-bottom: 1.75rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+    /* Profile card: portrait + key facts */
+    .profile { padding: 0; overflow: hidden; }
+    .profile-top { display: flex; align-items: center; gap: 1rem; padding: 1.5rem; border-bottom: 1px solid var(--border); }
+    .avatar {
+      flex: none; width: 84px; height: 84px; border-radius: 18px;
+      object-fit: cover; border: 1px solid var(--border); background: var(--surface-2);
+    }
+    .profile-top strong { display: block; font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; }
+    .profile-top span { color: var(--muted); font-size: .92rem; }
+    .facts-list { list-style: none; }
+    .facts-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.5rem; border-bottom: 1px solid var(--border); font-size: .95rem; }
+    .facts-list li:last-child { border-bottom: 0; }
+    .facts-list .k { color: var(--muted); flex: none; }
+    .facts-list .v { text-align: right; font-weight: 600; }
+
+    /* One orchestrated entrance, the only auto-playing motion on the page */
+    .seq { opacity: 0; transform: translateY(12px); animation: seqIn .6s cubic-bezier(.2,.7,.2,1) forwards; }
+    .seq:nth-child(1) { animation-delay: .05s; }
+    .seq:nth-child(2) { animation-delay: .12s; }
+    .seq:nth-child(3) { animation-delay: .19s; }
+    .seq:nth-child(4) { animation-delay: .26s; }
+    .seq:nth-child(5) { animation-delay: .33s; }
+    @keyframes seqIn { to { opacity: 1; transform: none; } }
+
+    /* ==========================================================
+       5. ABOUT (tabs)
+       ========================================================== */
+    .about-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .tablist { display: flex; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+    .tab {
+      flex: 1; padding: .95rem .75rem; border: 0; background: transparent;
+      font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .tab:hover { color: var(--ink); }
+    .tab[aria-selected="true"] { color: var(--ink); background: var(--surface); border-bottom-color: var(--accent); }
+    .tabpanel { padding: 1.75rem; display: grid; gap: 1rem; }
+    .tabpanel p { max-width: 66ch; }
+    .tabpanel ul.plain { margin-left: 1.2rem; }
+    .tabpanel ul.plain li { margin-bottom: .4rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+    .pills li { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: .3rem .85rem; font-size: .9rem; }
+
+    /* ==========================================================
+       6. SHARED FILTER CHIPS
+       ========================================================== */
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+    .chip {
+      padding: .45rem 1rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-weight: 500; font-size: .92rem;
+    }
+    .chip:hover { background: var(--surface-2); }
+    .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    /* Shared two-column grid: 1 column on phones, 2 on larger screens */
+    .grid-2 { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
+    @media (min-width: 700px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    /* ==========================================================
+       7. SKILLS
+       ========================================================== */
+    .skill { padding: 0; overflow: hidden; }
+    .skill-head { width: 100%; text-align: left; background: none; border: 0; padding: 1.25rem 1.5rem .75rem; display: block; }
+    .skill-title { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+    .skill-title .pct { font-family: var(--mono); font-size: .85rem; color: var(--muted); font-weight: 500; }
+    .bar { display: block; height: 6px; border-radius: 99px; background: var(--surface-2); margin-top: .7rem; overflow: hidden; }
+    .bar > span { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--accent); transition: width 1s cubic-bezier(.2,.7,.2,1); }
+    .skill.in .bar > span { width: var(--lvl); }
+    .skill-hint { display: block; font-size: .8rem; color: var(--muted); margin-top: .55rem; }
+    .skill-more { padding: 0 1.5rem 1.25rem; color: var(--muted); font-size: .95rem; }
+
+    /* ==========================================================
+       8. PROMPT LAB
+       ========================================================== */
+    .lab { display: grid; gap: 1.25rem; padding: 1.75rem; }
+    .lab p.sub { color: var(--muted); margin-top: .25rem; }
+    .lab-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .lab-chips .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .lab-grid { display: grid; gap: var(--gap); grid-template-columns: 1fr; }
+    @media (min-width: 820px) { .lab-grid { grid-template-columns: 1.4fr 1fr; } }
+    .prompt-out {
+      font-family: var(--mono); font-size: .86rem; line-height: 1.65;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 1rem; white-space: pre-wrap; min-height: 150px;
+    }
+    .meter { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; margin: .5rem 0 .75rem; }
+    .meter > span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s ease; }
+    .meter-label { font-weight: 700; font-size: 1.1rem; }
+    #meterNote { color: var(--muted); }
+
+    /* ==========================================================
+       9. PROJECTS
+       ========================================================== */
+    .project { display: flex; flex-direction: column; gap: .6rem; transition: border-color .2s; }
+    .project:hover { border-color: var(--accent); }
+    .project .tag { align-self: flex-start; font-size: .78rem; font-weight: 600; background: var(--surface-2); padding: .2rem .65rem; border-radius: 99px; color: var(--muted); }
+    .project p { color: var(--muted); }
+    .project .tools { font-family: var(--mono); font-size: .8rem; margin-top: auto; padding-top: .4rem; }
+    .project .btn { align-self: flex-start; margin-top: .25rem; }
+    .details { display: none; }
+
+    dialog {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--surface); color: var(--ink);
+      width: min(92vw, 540px); padding: 0; margin: auto;
+      box-shadow: 0 24px 60px rgba(15,23,42,.3);
+    }
+    dialog::backdrop { background: rgba(15,23,42,.55); backdrop-filter: blur(3px); }
+    .dlg-body { padding: 1.75rem; display: grid; gap: 1rem; }
+    .dlg-body h3 { font-size: 1.5rem; }
+    .dlg-body #dlgContent { display: grid; gap: .8rem; color: var(--muted); }
+    .dlg-body ul { margin-left: 1.2rem; }
+    .dlg-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .dlg-close { justify-self: end; }
+
+    /* ==========================================================
+       10. CONTACT
+       ========================================================== */
+    .contact-list { list-style: none; display: grid; gap: 1rem; margin-top: 1rem; }
+    .contact-list .label { display: block; font-size: .8rem; color: var(--muted); }
+    .contact-list .row { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; overflow-wrap: anywhere; }
+    .copy-btn { border: 1px solid var(--border); background: var(--surface-2); border-radius: 99px; padding: .15rem .8rem; font-size: .82rem; font-weight: 600; }
+    .copy-btn:hover { border-color: var(--accent); }
+    form { display: grid; gap: .9rem; margin-top: 1rem; }
+    label { font-weight: 600; font-size: .92rem; display: grid; gap: .35rem; }
+    input, textarea {
+      font: inherit; color: var(--ink); background: var(--bg);
+      border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .7rem .85rem;
+    }
+    input:focus, textarea:focus { outline: 3px solid var(--accent); outline-offset: 1px; }
+    textarea { min-height: 120px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .form-note { color: var(--muted); font-size: .88rem; min-height: 1.3em; }
+    .card-sub { color: var(--muted); margin-top: .25rem; }
+
+    /* ==========================================================
+       11. FOOTER, TOAST, BACK-TO-TOP
+       ========================================================== */
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; color: var(--muted); font-size: .92rem; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      background: var(--ink); color: var(--bg);
+      padding: .6rem 1.2rem; border-radius: 99px; font-weight: 600; font-size: .9rem;
+      opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .to-top {
+      position: fixed; right: 16px; bottom: 16px; z-index: 40;
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 1.1rem; opacity: 0; pointer-events: none; transition: opacity .2s;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; }
+
+    /* Slightly tighter spacing on phones, same structure */
+    @media (max-width: 600px) {
+      section { padding: 3.5rem 0; }
+      .hero { padding: 3rem 0 3.5rem; }
+      h2 { font-size: 1.7rem; }
+      .tabpanel, .lab { padding: 1.35rem; }
+      .card { padding: 1.35rem; }
+      .facts-list li { padding: .8rem 1.35rem; }
+      .profile-top { padding: 1.35rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .seq { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Abdullah Mehmood, back to top">
+        <span class="brand-mark" aria-hidden="true">AM</span>
+        <span>Abdullah Mehmood</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#lab">Prompt Lab</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-btn" id="themeBtn" aria-label="Switch to dark theme" title="Toggle theme">🌙</button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      </div>
+    </div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-grid">
+        <div>
+          <h1 id="heroTitle" class="seq">Abdullah Mehmood</h1>
+          <p class="role seq">First-semester BS Computer Science student at Air University, Islamabad (Sector E-9).</p>
+          <p class="summary seq">I design and build responsive, well-structured websites and write precise prompts that get dependable results from AI tools. Alongside my studies, I run Restay Rentals, a short-term luxury rental business, and develop the web tools that support it.</p>
+          <div class="hero-actions seq">
+            <a class="btn" href="#projects">See my work</a>
+            <a class="btn ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <!-- Profile card: your portrait and the key facts -->
+        <aside class="card profile seq" aria-label="Profile summary">
+          <div class="profile-top">
+            <img class="avatar" src="data:image/jpeg;base64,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" alt="Portrait of Abdullah Mehmood" width="288" height="288">
+            <div>
+              <strong>Abdullah Mehmood</strong>
+              <span>BS Computer Science</span>
+            </div>
+          </div>
+          <ul class="facts-list">
+            <li><span class="k">Roll No.</span><span class="v">2602998</span></li>
+            <li><span class="k">Section</span><span class="v">BSCSec-1B</span></li>
+            <li><span class="k">Semester</span><span class="v">1st</span></li>
+            <li><span class="k">University</span><span class="v">Air University, Islamabad</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" aria-labelledby="aboutTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="aboutTitle">About me</h2>
+          <p>Choose a tab to see what I study, where I’m heading and what I enjoy.</p>
+        </div>
+
+        <div class="about-box">
+          <div class="tablist" role="tablist" aria-label="About sections">
+            <button class="tab" role="tab" id="tab-acad" aria-controls="panel-acad" aria-selected="true">Academics</button>
+            <button class="tab" role="tab" id="tab-goals" aria-controls="panel-goals" aria-selected="false" tabindex="-1">Goals</button>
+            <button class="tab" role="tab" id="tab-int" aria-controls="panel-int" aria-selected="false" tabindex="-1">Interests</button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-acad" aria-labelledby="tab-acad">
+            <p>I’m studying BS Computer Science at Air University, Islamabad (Sector E-9), Roll No. 2602998, in Section BSCSec-1B. This semester I’m building the foundations: programming, problem solving and clear technical communication.</p>
+            <ul class="pills">
+              <li>Programming Fundamentals (C++)</li>
+              <li>Applied Physics Lab</li>
+              <li>Functional English</li>
+              <li>AICT Lab</li>
+              <li>Pakistan Studies</li>
+            </ul>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-goals" aria-labelledby="tab-goals" hidden>
+            <ul class="plain">
+              <li>Get confident in C++ and clean problem solving.</li>
+              <li>Ship real websites and small web tools that people actually use.</li>
+              <li>Use AI tools with skill: clear prompts and answers I check myself.</li>
+              <li>Learn Git and GitHub so I can build projects with other people.</li>
+            </ul>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-int" aria-labelledby="tab-int" hidden>
+            <p>Outside class I play field hockey and swim. On screen I enjoy web design, AI prompt engineering, and building and hosting simple web tools.</p>
+            <ul class="pills">
+              <li>Field hockey</li>
+              <li>Swimming</li>
+              <li>Web design</li>
+              <li>AI prompt engineering</li>
+              <li>Building &amp; hosting web tools</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SKILLS ========== -->
+    <section id="skills" aria-labelledby="skillsTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="skillsTitle">Skills</h2>
+          <p>Filter by area. Select a card to see how I use the skill.</p>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filter skills" id="skillFilters">
+          <button class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="ai" aria-pressed="false">AI</button>
+          <button class="chip" data-filter="web" aria-pressed="false">Web</button>
+          <button class="chip" data-filter="code" aria-pressed="false">Code</button>
+          <button class="chip" data-filter="tools" aria-pressed="false">Tools</button>
+        </div>
+
+        <!-- To change a level, edit the --lvl value and the percentage text. -->
+        <div class="grid-2" id="skillsGrid">
+
+          <article class="card skill" data-cat="ai" style="--lvl:90%">
+            <button class="skill-head" aria-expanded="false">
+              <span class="skill-title"><span>AI prompting</span><span class="pct">90%</span></span>
+              <span class="bar"><span></span></span>
+              <span class="skill-hint">Select for details</span>
+            </button>
+            <p class="skill-more" hidden>I give AI tools a role, context, limits and an output format, then check and refine the answer. Try the Prompt Lab below.</p>
+          </article>
+
+          <article class="card skill" data-cat="web" style="--lvl:85%">
+            <button class="skill-head" aria-expanded="false">
+              <span class="skill-title"><span>Website building</span><span class="pct">85%</span></span>
+              <span class="bar"><span></span></span>
+              <span class="skill-hint">Select for details</span>
+            </button>
+            <p class="skill-more" hidden>I plan the structure, build responsive pages and test them at phone and desktop sizes. This portfolio is one example.</p>
+          </article>
+
+          <article class="card skill" data-cat="web" style="--lvl:85%">
+            <button class="skill-head" aria-expanded="false">
+              <span class="skill-title"><span>Web &amp; UI design</span><span class="pct">85%</span></span>
+              <span class="bar"><span></span></span>
+              <span class="skill-hint">Select for details</span>
+            </button>
+            <p class="skill-more" hidden>Layout, spacing, type and colour choices that keep a page readable and easy to use.</p>
+          </article>
+
+          <article class="card skill" data-cat="web" style="--lvl:80%">
+            <button class="skill-head" aria-expanded="false">
+              <span class="skill-title"><span>HTML5 &amp; CSS3</span><span class="pct">80%</span></span>
+              <span class="bar"><span></span></span>
+              <span class="skill-hint">Select for details</span>
+            </button>
+            <p class="skill-more" hidden>Semantic HTML, flexbox, grid, custom properties and responsive layouts.</p>
+          </article>
+
+          <article class="card skill" data-cat="code" style="--lvl:55%">
+            <button class="skill-head" aria-expanded="false">
+              <span class="skill-title"><span>C++</span><span class="pct">55%</span></span>
+              <span class="bar"><span></span></span>
+              <span class="skill-hint">Select for details</span>
+            </button>
+            <p class="skill-more" hidden>Learning in Programming Fundamentals: lab tasks that turn small real-life scenarios into working programs.</p>
+          </article>
+
+          <article class="card skill" data-cat="tools" style="--lvl:50%">
+            <button class="skill-head" aria-expanded="false">
+              <span class="skill-title"><span>Git &amp; GitHub</span><span class="pct">50%</span></span>
+              <span class="bar"><span></span></span>
+              <span class="skill-hint">Select for details</span>
+            </button>
+            <p class="skill-more" hidden>Learning to commit, push and host pages with GitHub Pages.</p>
+          </article>
+
+          <article class="card skill" data-cat="tools" style="--lvl:70%">
+            <button class="skill-head" aria-expanded="false">
+              <span class="skill-title"><span>MS Office</span><span class="pct">70%</span></span>
+              <span class="bar"><span></span></span>
+              <span class="skill-hint">Select for details</span>
+            </button>
+            <p class="skill-more" hidden>Word and PowerPoint for lab reports, assignments and presentations.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROMPT LAB ========== -->
+    <section id="lab" aria-labelledby="labTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="labTitle">Prompt Lab</h2>
+          <p>Start with a vague request, then switch on each ingredient and watch the prompt and the expected result improve.</p>
+        </div>
+
+        <div class="card lab">
+          <div class="lab-chips" role="group" aria-label="Prompt ingredients" id="labChips">
+            <button class="chip" data-part="role" aria-pressed="false">Role</button>
+            <button class="chip" data-part="context" aria-pressed="false">Context</button>
+            <button class="chip" data-part="limits" aria-pressed="false">Limits</button>
+            <button class="chip" data-part="format" aria-pressed="false">Output format</button>
+          </div>
+
+          <div class="lab-grid">
+            <pre class="prompt-out" id="promptOut" aria-live="polite"></pre>
+            <div>
+              <p class="meter-label" id="meterLabel">Vague</p>
+              <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+              <p id="meterNote"></p>
+              <p style="margin-top:1rem"><button class="btn" id="copyPrompt" type="button">Copy prompt</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJECTS ========== -->
+    <section id="projects" aria-labelledby="projTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="projTitle">Projects &amp; work</h2>
+          <p>Filter by type, then open a card for details.</p>
+        </div>
+
+        <div class="chips" role="group" aria-label="Filter projects" id="projFilters">
+          <button class="chip" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="web" aria-pressed="false">Web</button>
+          <button class="chip" data-filter="code" aria-pressed="false">Code</button>
+          <button class="chip" data-filter="ai" aria-pressed="false">AI</button>
+          <button class="chip" data-filter="business" aria-pressed="false">Business</button>
+        </div>
+
+        <!-- To add a project: copy one <article> block and edit it.
+             The content inside .details is what shows in the pop-up. -->
+        <div class="grid-2" id="projGrid">
+
+          <article class="card project" data-cat="web">
+            <span class="tag">Web</span>
+            <h3>This portfolio site</h3>
+            <p>A single-file, responsive site with light and dark themes, filters, a Prompt Lab and a contact form.</p>
+            <p class="tools">HTML · CSS · JavaScript</p>
+            <button class="btn ghost small open-details" type="button">View details</button>
+            <div class="details">
+              <p>Built for my AICT assignment as one <code>index.html</code> file that I host on GitHub Pages.</p>
+              <ul>
+                <li>Responsive layout that keeps the same structure on phone and desktop</li>
+                <li>Light and dark themes, remembered in the browser</li>
+                <li>Interactive tabs, filters, project pop-ups and a prompt builder</li>
+                <li>Contact form that opens WhatsApp or email with the message ready</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="card project" data-cat="code">
+            <span class="tag">Code</span>
+            <h3>C++ coursework &amp; lab programs</h3>
+            <p>Programming Fundamentals lab tasks that solve small real-world scenarios in C++.</p>
+            <p class="tools">C++ · Lab assignments</p>
+            <button class="btn ghost small open-details" type="button">View details</button>
+            <div class="details">
+              <p>Weekly lab assignments for Programming Fundamentals. Each task starts from a short scenario, then shows the code I wrote and its output.</p>
+              <ul>
+                <li>Turning a written problem into working C++ code</li>
+                <li>Testing programs with different inputs</li>
+                <li>Documenting code and output in a clear report</li>
+              </ul>
+              <div class="dlg-links">
+                <a class="btn small" href="https://wa.me/923334353973?text=Hi%20Abdullah%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20ask%20about%20your%20C%2B%2B%20work." target="_blank" rel="noopener">Ask me about it</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project" data-cat="ai">
+            <span class="tag">AI &amp; Web</span>
+            <h3>Prompt engineering &amp; web-building workflows</h3>
+            <p>The repeatable way I use AI prompts to plan, build and polish websites.</p>
+            <p class="tools">Prompt design · Iteration · Testing</p>
+            <button class="btn ghost small open-details" type="button">View details</button>
+            <div class="details">
+              <p>I don’t just ask an AI for “a website”. I work through a short loop and check each result myself.</p>
+              <ul>
+                <li>Give the AI a role, context, limits and an output format</li>
+                <li>Generate a first version, then review it against the brief</li>
+                <li>Refine with focused follow-up prompts</li>
+                <li>Test on phone and desktop, then publish</li>
+              </ul>
+              <div class="dlg-links">
+                <a class="btn small" href="#lab" data-close="true">Try the Prompt Lab</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="card project" data-cat="business">
+            <span class="tag">Business</span>
+            <h3>Restay Rentals</h3>
+            <p>My short-term luxury rental operation, with web tools built to support it.</p>
+            <p class="tools">Operations · Web tools · AI assistant</p>
+            <button class="btn ghost small open-details" type="button">View details</button>
+            <div class="details">
+              <p>Restay Rentals rents out homes and apartments for short stays. I handle the operation and build simple web tools around it.</p>
+              <ul>
+                <li>Instagram presence for guests at @restayrental</li>
+                <li>restay.ai, an assistant in development to answer guest questions</li>
+                <li>Clean black-and-white interface with a search-style question box</li>
+              </ul>
+              <div class="dlg-links">
+                <a class="btn small" href="https://www.instagram.com/restayrental/" target="_blank" rel="noopener">Instagram @restayrental</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" aria-labelledby="contactTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="contactTitle">Contact</h2>
+          <p>WhatsApp is the fastest way to reach me. Email works too.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Reach me directly</h3>
+            <ul class="contact-list">
+              <li>
+                <span class="label">Email</span>
+                <span class="row">
+                  <a href="mailto:2602998@students.au.edu.pk">2602998@students.au.edu.pk</a>
+                  <button class="copy-btn" type="button" data-copy="2602998@students.au.edu.pk">Copy</button>
+                </span>
+              </li>
+              <li>
+                <span class="label">WhatsApp</span>
+                <span class="row">
+                  <a href="https://wa.me/923334353973" target="_blank" rel="noopener">0333 4353973</a>
+                  <button class="copy-btn" type="button" data-copy="03334353973">Copy</button>
+                </span>
+              </li>
+              <li>
+                <span class="label">University</span>
+                <span class="row">Air University, Islamabad (E-9)</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Send a message</h3>
+            <p class="card-sub">Write it here, then choose where to send it. Nothing is stored on this page.</p>
+            <form id="contactForm" novalidate>
+              <label>Your name
+                <input type="text" id="cName" autocomplete="name" required>
+              </label>
+              <label>Message
+                <textarea id="cMsg" required></textarea>
+              </label>
+              <div class="form-actions">
+                <button class="btn" type="submit" data-via="wa">Send on WhatsApp</button>
+                <button class="btn ghost" type="submit" data-via="mail">Send by email</button>
+              </div>
+              <p class="form-note" id="formNote" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <span>© <span id="year">2026</span> Abdullah Mehmood · Roll No. 2602998 · BSCSec-1B</span>
+      <span>Air University, Islamabad</span>
+    </div>
+  </footer>
+
+  <!-- Project pop-up -->
+  <dialog id="projDialog" aria-labelledby="dlgTitle">
+    <div class="dlg-body">
+      <h3 id="dlgTitle"></h3>
+      <div id="dlgContent"></div>
+      <button class="btn ghost small dlg-close" id="dlgClose" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <script>
+    /* ==========================================================
+       JAVASCRIPT
+       Each block powers one feature and is safe to edit.
+       ========================================================== */
+    (function () {
+      var $ = function (s, r) { return (r || document).querySelector(s); };
+      var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var root = document.documentElement;
+
+      /* ---------- Toast (small pop-up message) ---------- */
+      var toastEl = $('#toast'), toastTimer;
+      function toast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
+      }
+
+      /* ---------- Theme toggle: light by default, remembers your choice ---------- */
+      var themeBtn = $('#themeBtn');
+      function setTheme(t) {
+        root.setAttribute('data-theme', t);
+        themeBtn.textContent = t === 'dark' ? '☀️' : '🌙';
+        themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      }
+      var saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) {}
+      setTheme(saved === 'dark' ? 'dark' : 'light');
+      themeBtn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+
+      /* ---------- Mobile menu ---------- */
+      var menuBtn = $('#menuBtn'), navLinks = $('#navLinks');
+      menuBtn.addEventListener('click', function () {
+        var open = navLinks.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+      $$('#navLinks a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          navLinks.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ---------- Scroll progress bar + back-to-top button ---------- */
+      var progress = $('#progress'), toTop = $('#toTop');
+      function onScroll() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+        toTop.classList.toggle('show', h.scrollTop > 700);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+      toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+      /* ---------- Highlight the nav link of the section in view ---------- */
+      var links = {};
+      $$('#navLinks a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+      if ('IntersectionObserver' in window) {
+        var spy = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              Object.keys(links).forEach(function (k) { links[k].classList.remove('active'); });
+              if (links[en.target.id]) links[en.target.id].classList.add('active');
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        $$('main section[id]').forEach(function (s) { spy.observe(s); });
+      }
+
+      /* ---------- About tabs (arrow keys work too) ---------- */
+      var tabs = $$('.tab');
+      function selectTab(tab) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          $('#' + t.getAttribute('aria-controls')).hidden = !on;
+        });
+        tab.focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { selectTab(t); });
+        t.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowRight') selectTab(tabs[(i + 1) % tabs.length]);
+          if (e.key === 'ArrowLeft') selectTab(tabs[(i - 1 + tabs.length) % tabs.length]);
+        });
+      });
+
+      /* ---------- Skills: animate bars when they scroll into view ---------- */
+      var skillCards = $$('.skill');
+      if ('IntersectionObserver' in window) {
+        var barObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('in'); barObs.unobserve(en.target); }
+          });
+        }, { threshold: 0.3 });
+        skillCards.forEach(function (c) { barObs.observe(c); });
+      } else {
+        skillCards.forEach(function (c) { c.classList.add('in'); });
+      }
+
+      /* ---------- Filters (used by skills and projects) ---------- */
+      function setupFilter(groupSel, itemSel) {
+        var group = $(groupSel);
+        group.addEventListener('click', function (e) {
+          var btn = e.target.closest('.chip');
+          if (!btn) return;
+          $$('.chip', group).forEach(function (c) { c.setAttribute('aria-pressed', String(c === btn)); });
+          var f = btn.dataset.filter;
+          $$(itemSel).forEach(function (item) {
+            item.hidden = !(f === 'all' || item.dataset.cat === f);
+            if (!item.hidden && item.classList.contains('skill')) {
+              item.classList.remove('in');
+              requestAnimationFrame(function () { requestAnimationFrame(function () { item.classList.add('in'); }); });
+            }
+          });
+        });
+      }
+      setupFilter('#skillFilters', '.skill');
+      setupFilter('#projFilters', '.project');
+
+      /* ---------- Skill cards: select to read more ---------- */
+      $$('.skill-head').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var more = btn.parentElement.querySelector('.skill-more');
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!open));
+          more.hidden = open;
+          btn.querySelector('.skill-hint').textContent = open ? 'Select for details' : 'Select to close';
+        });
+      });
+
+      /* ---------- Prompt Lab ---------- */
+      var BASE = 'Write a landing page for my short-term rental business.';
+      var PARTS = {
+        role:    'Act as a senior front-end designer who builds clean, accessible websites.',
+        context: 'The business rents out luxury apartments for short stays. Guests mostly browse on their phones and want to see photos and amenities, then message the host quickly.',
+        limits:  'Use plain HTML and CSS in one file, a minimal black-and-white style, no frameworks, and keep the code readable for a beginner.',
+        format:  'Give the full code in one block, then a 5-step checklist to test it and publish it on GitHub Pages.'
+      };
+      var ORDER = ['role', 'context', 'limits', 'format'];
+      var LEVELS = [
+        ['Vague', 'Expect a generic page that you will need to rework.'],
+        ['Getting clearer', 'The AI now knows its job, but still guesses the rest.'],
+        ['Specific', 'Better fit, though it may still choose its own structure.'],
+        ['Strong', 'Focused result that respects your constraints.'],
+        ['Production-ready', 'A complete, well-shaped answer you can use straight away.']
+      ];
+      var promptOut = $('#promptOut'), meterFill = $('#meterFill');
+      function renderPrompt() {
+        var on = $$('#labChips .chip').filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })
+                   .map(function (c) { return c.dataset.part; });
+        var lines = [];
+        ORDER.forEach(function (k) { if (on.indexOf(k) > -1) lines.push(PARTS[k]); });
+        lines.push(BASE);
+        promptOut.textContent = lines.join('\n\n');
+        var n = on.length;
+        $('#meterLabel').textContent = LEVELS[n][0];
+        $('#meterNote').textContent = LEVELS[n][1];
+        meterFill.style.width = (n / 4 * 100) + '%';
+      }
+      $('#labChips').addEventListener('click', function (e) {
+        var b = e.target.closest('.chip');
+        if (!b) return;
+        b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+        renderPrompt();
+      });
+      renderPrompt();
+
+      /* ---------- Copy buttons (Prompt Lab + contact details) ---------- */
+      function copyText(text, msg) {
+        function fallback() {
+          var ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); toast(msg); } catch (e) { toast('Copy failed'); }
+          document.body.removeChild(ta);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback);
+        } else { fallback(); }
+      }
+      $('#copyPrompt').addEventListener('click', function () { copyText(promptOut.textContent, 'Prompt copied'); });
+      $$('.copy-btn').forEach(function (b) {
+        b.addEventListener('click', function () { copyText(b.dataset.copy, 'Copied'); });
+      });
+
+      /* ---------- Project pop-up ---------- */
+      var dlg = $('#projDialog');
+      $$('.open-details').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var card = btn.closest('.project');
+          $('#dlgTitle').textContent = card.querySelector('h3').textContent;
+          $('#dlgContent').innerHTML = card.querySelector('.details').innerHTML;
+          dlg.showModal();
+        });
+      });
+      $('#dlgClose').addEventListener('click', function () { dlg.close(); });
+      dlg.addEventListener('click', function (e) {
+        if (e.target === dlg) dlg.close();
+        var a = e.target.closest('a[data-close]');
+        if (a) dlg.close();   /* in-page links close the pop-up, then scroll */
+      });
+
+      /* ---------- Contact form: opens WhatsApp or email with your text ---------- */
+      var form = $('#contactForm'), note = $('#formNote'), via = 'wa';
+      $$('#contactForm button[type="submit"]').forEach(function (b) {
+        b.addEventListener('click', function () { via = b.dataset.via; });
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = $('#cName').value.trim(), msg = $('#cMsg').value.trim();
+        if (!name || !msg) { note.textContent = 'Please enter your name and a message.'; return; }
+        note.textContent = '';
+        var text = 'Hi Abdullah, this is ' + name + '. ' + msg;
+        if (via === 'wa') {
+          window.open('https://wa.me/923334353973?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        } else {
+          window.location.href = 'mailto:2602998@students.au.edu.pk?subject=' +
+            encodeURIComponent('Portfolio message from ' + name) + '&body=' + encodeURIComponent(text);
+        }
+        toast('Opening your app…');
+      });
+
+      /* ---------- Footer year ---------- */
+      $('#year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
